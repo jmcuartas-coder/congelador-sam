@@ -1,0 +1,24 @@
+== Constantes de tiempo ==
+puerta d=0: aprox aire=538 s, pared=3409 s, producto=20000 s | exactas (-1/lambda) = [   483.   8166. 118256.] s
+puerta d=1: aprox aire=259 s, pared=3409 s, producto=20000 s | exactas (-1/lambda) = [  252.  4991. 25216.] s
+
+Carga estable (puerta cerrada, Ta=Tp=-25): 43.9 W -> ciclo de trabajo esperado = 0.175
+Calor extra con puerta abierta: Gd*(Te-Ta) = 600 W (vs 250 W)
+
+== Calentamiento / enfriamiento ==
+Sin refrigeración, 12 h: Ta -25.00 -> -5.22 °C, Tp -25.00 -> -11.33 °C
+Extracción fija 250 W, 12 h: Ta 25 -> -87.76 °C, Tp 25 -> -52.88 °C
+
+== dt = 1 s vs 0.5 s (termostato, 12 h) ==
+max |dif| Ta=2.010 (desfase de ciclos), Tp=0.0056, Tw=0.0224 °C
+ciclo de trabajo: 0.1757 vs 0.1733; Ta media: -24.939 vs -24.935 °C
+
+== Apertura manual (h 2, 60 s) vs cerrada, mismo estado inicial ==
+max Ta en 30 min: abierta -20.87 vs cerrada -24.00 °C
+max dif Tp en 12 h: 0.0173 °C
+
+== Aperturas aleatorias, semilla 101 ==
+  abre  8.780 h, dura  33.5 s
+  abre  9.569 h, dura  46.8 s
+  abre 10.675 h, dura  26.7 s
+1000 trayectorias: aperturas medias en 12 h = 5.93 (~ 6 esperado, algo menos por el tiempo abierto); duración media = 55.1 s (esperado 55 s)
