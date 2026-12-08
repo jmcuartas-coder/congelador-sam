@@ -7,16 +7,18 @@ Rama `examen-3`: estimadores (Kalman lineal y filtro de partículas).
 ## Instalación
 
 ```bash
-python -m venv .venv
+py -m venv .venv
 # Windows: .venv\Scripts\activate    |  Linux/Mac: source .venv/bin/activate
-pip install numpy scipy matplotlib pytest
+py -m pip install numpy scipy matplotlib pytest
 ```
 
 ## Ejecución
 
 ```bash
-python -m pytest -v              # pruebas físicas del gemelo
-python scripts/f1_f2_gemelo.py   # fases 1-2: figuras en figs/ y resumen en figs/f1_f2_resumen.txt
+py -m pytest -v                    # pruebas físicas y de la cadena de medición
+py scripts/f1_f2_gemelo.py         # fases 1-2: gemelo, termostato y puerta
+py scripts/f1_desfase_dt.py        # explica el desfase del termostato entre dt = 1 y 0.5 s
+py scripts/f3_cadena_medida.py     # fase 3: cadena de medida, calibración y validación
 ```
 
 ## Estructura
@@ -28,7 +30,10 @@ python scripts/f1_f2_gemelo.py   # fases 1-2: figuras en figs/ y resumen en figs
 | `src/congelador/simulador.py` | Integración RK4/Euler, termostato con histéresis, puerta, falla |
 | `src/congelador/puerta.py` | Aperturas manual y aleatorias (exponencial 0.5/h, U[20,90] s) |
 | `src/congelador/aleatorio.py` | Un generador por fuente de incertidumbre a partir de una semilla |
+| `src/congelador/sensores.py` | RTD, NTC, pared, divisor, ADC 16 bit, inversión, tolerancias |
+| `src/congelador/calibracion.py` | Baños virtuales, ajuste por mínimos cuadrados, validación |
 | `tests/test_fisica.py` | Pruebas físicas mínimas de la separata |
+| `tests/test_cadena.py` | Inversión, cuantización, saturación y calibración |
 | `scripts/` | Experimentos que generan figuras y tablas |
 
 ## Semillas
@@ -49,6 +54,13 @@ comparados compartan las mismas realizaciones.
    Corrección: comparar magnitudes independientes de la fase (Tp, Tw, ciclo de
    trabajo, número de ciclos, Ta media).
 3. **Puerta** evaluada al inicio de cada paso; las duraciones se cuantizan a dt.
+4. **Vref no es fuente de incertidumbre.** Divisor y ADC comparten la referencia:
+   n depende solo de R/(Rlim+R) (medición ratiométrica) y el error de Vref se cancela.
+5. **Ruido y sesgo antes de la conversión eléctrica** (separata): T_sensor = T + b + v.
+6. **Calibración por mínimos cuadrados lineales**, un ajuste por juego de sensores:
+   RTD T = a + b·R̂; NTC 1/(T+273.15) = A + B·ln R̂ (forma de la ecuación beta);
+   pared: solo corrección de sesgo. 60 muestras por baño. La referencia de cada baño
+   tiene un error común N(0, 0.05 °C). Validación en baños distintos.
 
 ## Uso de IA
 
