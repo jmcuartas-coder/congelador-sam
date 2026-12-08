@@ -7,7 +7,6 @@ import numpy as np
 
 from . import parametros as P
 from .modelo import f
-from .puerta import senal_puerta
 
 
 def _paso(x, u, d, p, dt, metodo):
@@ -49,11 +48,17 @@ def simular(p=None, Te=P.TE_NOMINAL, x0=P.X0, horas=P.HORIZONTE_H, dt=P.DT_INTEG
     cada = int(round(dt_muestreo / dt))           # pasos entre muestras
     t_int = np.arange(n_pasos + 1) * dt           # instantes de integración
 
-    # Señal de puerta precalculada: (n_pasos+1, N)
-    D = np.zeros((n_pasos + 1, N))
+    # Eventos de puerta como arreglos (N, máx. eventos); d(t) se evalúa en cada paso.
+    # (Precalcular d para todos los pasos ocuparía ~280 MB con N = 800.)
+    m_ev = max([len(ev) for ev in puertas], default=0) if puertas is not None else 0
+    ABRE = np.full((N, max(m_ev, 1)), np.inf); CIERRA = np.full((N, max(m_ev, 1)), -np.inf)
     if puertas is not None:
         for j, ev in enumerate(puertas):
-            D[:, j] = senal_puerta(ev, t_int)
+            for i, (a, c) in enumerate(ev):
+                ABRE[j, i], CIERRA[j, i] = a, c
+
+    def puerta(t):
+        return np.any((t >= ABRE) & (t < CIERRA), axis=1).astype(float)
 
     x = np.broadcast_to(np.asarray(x0, float), (N, 3)).copy()
     encendido = np.zeros(N, bool)                 # extracción inicialmente apagada
@@ -63,6 +68,7 @@ def simular(p=None, Te=P.TE_NOMINAL, x0=P.X0, horas=P.HORIZONTE_H, dt=P.DT_INTEG
 
     for k in range(n_pasos + 1):
         t = t_int[k]
+        d = puerta(t)
         if termostato:
             # Histéresis: enciende si Ta >= -24, apaga si Ta <= -26, si no mantiene
             encendido = np.where(x[:, 0] >= P.T_ON, True,
@@ -75,10 +81,10 @@ def simular(p=None, Te=P.TE_NOMINAL, x0=P.X0, horas=P.HORIZONTE_H, dt=P.DT_INTEG
 
         if k % cada == 0:                         # guardar muestra
             i = k // cada
-            X[:, i] = x; QC[:, i] = qc; DD[:, i] = D[k]
+            X[:, i] = x; QC[:, i] = qc; DD[:, i] = d
         if k == n_pasos:
             break
         u = np.stack([qc, Te], axis=-1)
-        x = _paso(x, u, D[k], p, dt, metodo)
+        x = _paso(x, u, d, p, dt, metodo)
 
     return dict(t=np.arange(K) * dt_muestreo, x=X, qc=QC, d=DD)

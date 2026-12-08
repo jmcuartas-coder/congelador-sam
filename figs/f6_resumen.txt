@@ -1,0 +1,47 @@
+Simulando escenario 'nominal' con 800 trayectorias (semilla de prueba 201)...
+Simulando escenario 'fuga_x2' con 800 trayectorias (semilla de prueba 201)...
+Simulando escenario 'falla' con 800 trayectorias (semilla de prueba 201)...
+
+== Métricas por canal y condición (semilla de prueba 201, N = 800) ==
+nominal  estable  RTD              sesgo +0.000  RMSE 0.153  semiancho 0.299  cobertura 0.950
+nominal  estable  NTC              sesgo -0.000  RMSE 0.351  semiancho 0.689  cobertura 0.950
+nominal  estable  Fusión RTD+NTC   sesgo +0.000  RMSE 0.141  semiancho 0.274  cobertura 0.949
+nominal  estable  Pared            sesgo -0.000  RMSE 0.202  semiancho 0.396  cobertura 0.950
+nominal  puerta   RTD              sesgo +0.001  RMSE 0.152  semiancho 0.299  cobertura 0.950
+nominal  puerta   NTC              sesgo -0.000  RMSE 0.351  semiancho 0.689  cobertura 0.950
+nominal  puerta   Fusión RTD+NTC   sesgo +0.001  RMSE 0.140  semiancho 0.274  cobertura 0.949
+nominal  puerta   Pared            sesgo -0.000  RMSE 0.201  semiancho 0.396  cobertura 0.951
+fuga_x2  estable  RTD              sesgo +0.000  RMSE 0.153  semiancho 0.299  cobertura 0.950
+fuga_x2  estable  NTC              sesgo -0.000  RMSE 0.351  semiancho 0.689  cobertura 0.950
+fuga_x2  estable  Fusión RTD+NTC   sesgo +0.000  RMSE 0.141  semiancho 0.274  cobertura 0.949
+fuga_x2  estable  Pared            sesgo -0.000  RMSE 0.202  semiancho 0.396  cobertura 0.950
+fuga_x2  puerta   RTD              sesgo +0.001  RMSE 0.152  semiancho 0.299  cobertura 0.950
+fuga_x2  puerta   NTC              sesgo -0.000  RMSE 0.351  semiancho 0.689  cobertura 0.950
+fuga_x2  puerta   Fusión RTD+NTC   sesgo +0.001  RMSE 0.140  semiancho 0.274  cobertura 0.949
+fuga_x2  puerta   Pared            sesgo -0.000  RMSE 0.201  semiancho 0.396  cobertura 0.951
+falla    estable  RTD              sesgo +0.000  RMSE 0.153  semiancho 0.299  cobertura 0.950
+falla    estable  NTC              sesgo -0.000  RMSE 0.351  semiancho 0.689  cobertura 0.950
+falla    estable  Fusión RTD+NTC   sesgo +0.000  RMSE 0.141  semiancho 0.274  cobertura 0.949
+falla    estable  Pared            sesgo -0.000  RMSE 0.202  semiancho 0.396  cobertura 0.950
+falla    puerta   RTD              sesgo +0.001  RMSE 0.152  semiancho 0.299  cobertura 0.951
+falla    puerta   NTC              sesgo -0.000  RMSE 0.351  semiancho 0.689  cobertura 0.950
+falla    puerta   Fusión RTD+NTC   sesgo +0.001  RMSE 0.140  semiancho 0.274  cobertura 0.949
+falla    puerta   Pared            sesgo -0.000  RMSE 0.201  semiancho 0.396  cobertura 0.951
+falla    falla    RTD              sesgo -0.001  RMSE 0.153  semiancho 0.299  cobertura 0.949
+falla    falla    NTC              sesgo -0.007  RMSE 0.352  semiancho 0.689  cobertura 0.950
+falla    falla    Fusión RTD+NTC   sesgo -0.002  RMSE 0.141  semiancho 0.274  cobertura 0.948
+falla    falla    Pared            sesgo -0.000  RMSE 0.202  semiancho 0.396  cobertura 0.950
+
+Incumplimientos de incertidumbre:
+  ninguno: todos los semianchos ≤ 1 °C y coberturas ≥ 0.94
+
+== Producto: excursiones fuera de [-50, -15] °C ==
+nominal : P(excursión) = 0.0000 (cota sup. 95 % = 0.0037), tiempo fuera medio = 0 s, Tp máx: P95 = -24.86 °C, peor caso = -24.81 °C
+fuga_x2 : P(excursión) = 0.0000 (cota sup. 95 % = 0.0037), tiempo fuera medio = 0 s, Tp máx: P95 = -24.87 °C, peor caso = -24.80 °C
+falla   : P(excursión) = 0.0000 (cota sup. 95 % = 0.0037), tiempo fuera medio = 0 s, Tp máx: P95 = -22.68 °C, peor caso = -22.16 °C
+Falla 2 h: Tp sube 1.83 °C (mediana; máx 2.81); aire de vuelta a la banda en 3.7 min (mediana; máx 10.5); a las 12 h Tp sigue 0.65 °C sobre su valor previo.
+
+== Mejora de medición (nominal, estable, semilla de prueba) ==
+RTD sola : RMSE 0.153 °C, semiancho 0.299 °C, cobertura 0.950
+Fusión RTD+NTC: RMSE 0.141 °C, semiancho 0.274 °C, cobertura 0.949
+Reducción del RMSE: 7.9 %; del semiancho: 8.3 %, manteniendo la cobertura.

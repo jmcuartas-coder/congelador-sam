@@ -20,6 +20,8 @@ py scripts/f1_f2_gemelo.py         # fases 1-2: gemelo, termostato y puerta
 py scripts/f1_desfase_dt.py        # explica el desfase del termostato entre dt = 1 y 0.5 s
 py scripts/f3_cadena_medida.py     # fase 3: cadena de medida, calibración y validación
 py scripts/f4_incertidumbre.py     # fase 4: presupuesto de incertidumbre, J Σ Jᵀ vs Monte Carlo
+py scripts/f5_experimentos.py      # fase 5: escenarios, mejora y convergencia (semilla de desarrollo 101)
+py scripts/f6_validacion.py        # fase 6: métricas y decisión (semilla de prueba 201)
 ```
 
 ## Estructura
@@ -34,14 +36,17 @@ py scripts/f4_incertidumbre.py     # fase 4: presupuesto de incertidumbre, J Σ 
 | `src/congelador/sensores.py` | RTD, NTC, pared, divisor, ADC 16 bit, inversión, tolerancias |
 | `src/congelador/calibracion.py` | Baños virtuales, ajuste por mínimos cuadrados, validación |
 | `src/congelador/incertidumbre.py` | Fuentes de incertidumbre, Jacobiano, propagación lineal y Monte Carlo de la cadena |
+| `src/congelador/experimentos.py` | Corridas de Monte Carlo con el gemelo completo, escenarios, métricas y excursiones |
 | `tests/test_fisica.py` | Pruebas físicas mínimas de la separata |
 | `tests/test_cadena.py` | Inversión, cuantización, saturación y calibración |
 | `tests/test_incertidumbre.py` | Sensibilidades y concordancia lineal vs Monte Carlo |
+| `tests/test_experimentos.py` | Realizaciones comunes entre escenarios, falla y fuga |
 | `scripts/` | Experimentos que generan figuras y tablas |
 
 ## Semillas
 
-Desarrollo: 101–105. Prueba: 201–205. Cada semilla se divide en generadores
+Desarrollo: 101 (diseño y elección de la mejora, `f5`). Prueba: 201 (solo evaluación, `f6`).
+Cada corrida usa N = 800 trayectorias. Cada semilla se divide en generadores
 independientes por fuente (`aleatorio.FUENTES`) para que los escenarios
 comparados compartan las mismas realizaciones.
 
@@ -70,6 +75,15 @@ comparados compartan las mismas realizaciones.
    el ajuste usa el promedio de las 60 muestras de cada baño (ruido σ/√60).
    La aproximación local es válida para la cadena (u_MC/u_lin ≈ 1 hasta k = 40 veces
    las incertidumbres); no para salidas con umbrales (termostato, excursiones).
+8. **Mejora de medición elegida con la semilla de desarrollo** por una regla fijada
+   antes de evaluar: menor RMSE con cobertura ≥ 0.94. Candidatos: RTD, NTC, fusión
+   RTD+NTC por inverso de varianza y promedios móviles de 3 y 6 muestras. Los promedios
+   se descartan: el aire cambia rápido por el termostato y su retraso rompe la cobertura.
+9. **Operación estable** = puerta cerrada hace ≥ 10 min y fuera de la falla y su
+   recuperación (hasta que Ta vuelve a ≤ −24 °C). Con 0 excursiones se reporta la cota
+   superior 95 % de la probabilidad, 3/N.
+10. **Recuperación del producto:** tras la falla el aire vuelve a la banda en minutos,
+    pero Tp regresa con una constante de horas; se reporta su subida y el residuo a las 12 h.
 
 ## Uso de IA
 

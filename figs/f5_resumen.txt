@@ -1,0 +1,41 @@
+Simulando escenario 'nominal' con 800 trayectorias...
+Simulando escenario 'fuga_x2' con 800 trayectorias...
+Simulando escenario 'falla' con 800 trayectorias...
+
+== Escenarios (semilla de desarrollo 101, N = 800) ==
+escenario ciclo trabajo  Ta media  Tp media  Tp máx (P95)  P(excursión)
+nominal           0.192    -24.91    -24.94        -24.87        0.0000
+fuga_x2           0.222    -24.92    -24.95        -24.87        0.0000
+falla             0.184    -23.93    -24.25        -22.70        0.0000
+
+Falla de refrigeración (h 4 a 6):
+  Ta máxima durante la falla: mediana -16.4 °C, máx -7.2 °C
+  Subida de Tp: mediana 1.82 °C, máx 2.64 °C
+  Aire de vuelta en la banda tras la h 6: mediana 3.7 min, máx 7.8 min
+  Tp al final (h 12) sigue 0.64 °C por encima de su valor previo (mediana): el producto no se recupera del todo en el horizonte
+
+== Candidatos de medición del aire (nominal, operación estable) ==
+variante                   sesgo    RMSE  semiancho  cobertura
+RTD                       -0.000   0.153      0.299      0.949
+NTC                       -0.000   0.351      0.689      0.950
+Fusión RTD+NTC            -0.000   0.141      0.274      0.949
+RTD prom. 3 muestras      -0.000   0.174      0.178      0.739
+RTD prom. 6 muestras      -0.000   0.338      0.131      0.240
+Regla: menor RMSE con cobertura ≥ 0.94  ->  mejora elegida: 'Fusión RTD+NTC'
+Los promedios móviles reducen el ruido pero el aire cambia rápido con el termostato:
+el retraso del promedio hace que el intervalo deje de cubrir la verdad (cobertura baja).
+
+== Convergencia de Monte Carlo (subconjuntos de las 800 trayectorias) ==
+nominal   n= 100: P95(Tp máx) = -24.863 ± 0.009 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0300)
+nominal   n= 200: P95(Tp máx) = -24.866 ± 0.007 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0150)
+nominal   n= 400: P95(Tp máx) = -24.866 ± 0.004 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0075)
+nominal   n= 800: P95(Tp máx) = -24.867 ± 0.002 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0037)
+fuga_x2   n= 100: P95(Tp máx) = -24.866 ± 0.006 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0300)
+fuga_x2   n= 200: P95(Tp máx) = -24.866 ± 0.005 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0150)
+fuga_x2   n= 400: P95(Tp máx) = -24.866 ± 0.004 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0075)
+fuga_x2   n= 800: P95(Tp máx) = -24.873 ± 0.002 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0037)
+falla     n= 100: P95(Tp máx) = -22.800 ± 0.030 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0300)
+falla     n= 200: P95(Tp máx) = -22.700 ± 0.056 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0150)
+falla     n= 400: P95(Tp máx) = -22.730 ± 0.037 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0075)
+falla     n= 800: P95(Tp máx) = -22.701 ± 0.018 °C | P(excursión) = 0.0000 (error/cota 95 %: 0.0037)
+Con 0 excursiones la probabilidad estimada es 0 y se reporta la cota superior 95 % ≈ 3/n.

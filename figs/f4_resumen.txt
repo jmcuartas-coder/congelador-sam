@@ -1,4 +1,4 @@
-== Tabla de fuentes guardada en figs/f4_tabla_fuentes.md ==
+|== Tabla de fuentes guardada en figs/f4_tabla_fuentes.md ==
 
 == Propagación lineal vs Monte Carlo (T = -25.0 °C, N_MC = 200000) ==
 canal  condición     u_lin    u_MC  ±err MC  U95 lin  P2.5 MC  P97.5 MC  sesgo MC  meta ≤ 1 °C
