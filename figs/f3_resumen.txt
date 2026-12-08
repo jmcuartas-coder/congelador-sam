@@ -1,4 +1,4 @@
-== Resolución y saturación (nominal) ==
+u== Resolución y saturación (nominal) ==
 RTD: códigos en [-50, 30] °C = [29278, 34557] de [0, 65535]; resolución 12.95-17.74 mK/LSB (14.36 mK/LSB a -25 °C)
 NTC: códigos en [-50, 30] °C = [4875, 58699] de [0, 65535]; resolución 0.98-5.16 mK/LSB (0.98 mK/LSB a -25 °C)
 Saturación RTD: n = 0 a -259.7 °C; n = Nmax nunca (R/(Rlim+R) < 1).
