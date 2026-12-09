@@ -90,3 +90,35 @@ comparados compartan las mismas realizaciones.
 Se usó Claude (Anthropic) como asistente para estructurar y escribir código,
 que fue ejecutado, revisado y verificado por la autora mediante las pruebas
 de `tests/` y la comparación con cálculos a mano.
+
+---
+
+## Examen 3 (rama `examen-3`): Kalman lineal y partículas
+
+**Simulador elegido:** Simulador de referencia del docente (`examen3/simulador/`, sin modificar;
+procedencia: material del curso SAM 2026-2, prof. G. A. Holguín). No se reevalúa el gemelo del examen 2.
+
+```bash
+py examen3/generar_datos.py        # genera examen3/datos/ (4 escenarios x semillas 101-105 y 201-205)
+py -m pytest -v                    # pruebas (incluye tests/test_estimacion_*.py)
+py scripts/e3_a_preparar.py        # Parte A: discretización, observabilidad, R, Q, x0 y P0
+```
+
+| Archivo | Contenido |
+|---|---|
+| `src/congelador/estimacion/datos.py` | Adquisición: lee SOLO las mediciones (lo que ven los filtros) |
+| `src/congelador/estimacion/modelo_discreto.py` | F y B_Delta exactas (matriz aumentada), observabilidad |
+| `src/congelador/estimacion/config.py` | H, R, sesgos, Q, x0 y P0 justificados |
+| `src/congelador/estimacion/evaluacion.py` | Lee la verdad simulada; solo para evaluar |
+
+Semillas: 101-105 desarrollo; 201-205 prueba (solo con parámetros congelados).
+Los datos no se versionan (`examen3/datos/` en `.gitignore`): se regeneran con el script.
+
+### Registro de decisiones (examen 3)
+1. **Discretización exacta** con la exponencial de la matriz aumentada (no exige A invertible);
+   coincide con RK4 a 1e-12 °C en 10 s.
+2. **R = ruido por muestra** (0.15, 0.35, 0.20 °C, confirmado en desarrollo). El sesgo fijo por
+   trayectoria (hasta 0.41 °C) no es blanco: no se mete en R, se combina aparte en la incertidumbre.
+3. **Q versión 1 (física, sin puerta):** conmutación del termostato dentro del intervalo y ±10 % en Ca
+   -> sigma_aire = 0.06 °C por paso.
+4. **x0/P0 sin verdad:** aire y pared desde la primera medición; Tp0 ~ U(-26, -24) por la banda del termostato.

@@ -1,0 +1,56 @@
+=== 1. Discretización exacta (dt = 10 s) ===
+Puerta d=0
+F =
+[[9.816070e-01 4.952617e-03 1.319088e-02]
+ [4.952617e-04 9.995014e-01 3.308997e-06]
+ [2.638175e-03 6.617994e-06 9.970886e-01]]
+B_Delta =
+[[-1.651287e-03  2.494581e-04]
+ [-4.140298e-07  6.239914e-08]
+ [-2.206366e-06  2.666085e-04]]
+  max |RK4 - exacta| en 10 s: h=1 s -> 1.88e-13 °C ; h=0.5 s -> 2.13e-14 °C
+Puerta d=1
+F =
+[[9.621701e-01 4.903568e-03 1.306018e-02]
+ [4.903568e-04 9.995014e-01 3.287108e-06]
+ [2.612037e-03 6.574217e-06 9.970885e-01]]
+B_Delta =
+[[-1.634934e-03  1.986620e-02]
+ [-4.112917e-07  4.997487e-06]
+ [-2.191772e-06  2.929075e-04]]
+  max |RK4 - exacta| en 10 s: h=1 s -> 3.33e-12 °C ; h=0.5 s -> 2.03e-13 °C
+
+=== 2. Pruebas físicas del modelo discreto ===
+Equilibrio (todo a Te, q=0): |x+ - x| = 3.6e-15 °C
+1 h sin refrigeración desde [-25,-25,-20.45]: x = [-19.35 -24.33 -17.85] (todo sube; Tp se retrasa)
+Radio espectral de F (cerrada) = 0.999915 < 1 (estable)
+Simulador dt 1 vs 0.5 s (falla, 101): max |dTp| = 0.0040 °C ; Tp max = -22.950 vs -22.951 °C
+
+=== 3. Observabilidad ===
+rango(O) = 3 de 3 ; valores singulares = [2.4056 1.7268 0.01  ] ; razón max/min = 241
+Constantes de tiempo (puerta cerrada): [ 0.134  2.268 32.849] h
+Lectura: Tp es observable (rango 3) pero débilmente: solo se ve a través del aire (Gap) y con dinámica de horas. El estimado de Tp dependerá mucho de x0, P0 y del modelo.
+
+=== 4. Errores de los sensores (semillas de desarrollo) ===
+semilla | sesgo RTD NTC pared | ruido RTD NTC pared   [°C]
+  101  | -0.010 -0.267 +0.280 | 0.152 0.351 0.197
+  102  | +0.134 +0.186 +0.010 | 0.150 0.348 0.200
+  103  | +0.104 +0.414 -0.230 | 0.149 0.348 0.201
+  104  | +0.121 -0.274 +0.093 | 0.153 0.346 0.204
+  105  | +0.164 -0.165 +0.100 | 0.149 0.350 0.201
+Ruido medio      : [0.151 0.349 0.201]  vs separata [0.15 0.35 0.2 ] -> R = diag(sigma_v^2)
+Sesgo: sigma teórica (tolerancias) = [0.24  0.211 0.173] ; dispersión observada = [0.067 0.307 0.185]
+El sesgo es fijo en toda la trayectoria (no es ruido blanco): no va en R; se combina aparte.
+
+=== 5. Deducción física de Q (versión 1) ===
+Fracción de intervalos con conmutación del termostato: 0.057 ; ciclo útil 0.193
+Peor caso por paso: 250 W x 10 s / Ca = 0.417 °C
+sigma por conmutación = 0.057 ; por ±10 % en Ca = 0.011 -> aire v1 = 0.058 °C/paso (config: 0.06)
+(Informativo) puerta oculta: ~1.00 °C por paso abierto, sigma promedio 0.087. NO incluida en v1.
+Producto: Gap/Cp x |Ta-Tp|<=1 °C x 10 s x 10 % = 5.0e-05 -> 1e-4 (conservador)
+Pared: Gaw/Cw x 4.5 °C x 10 s x 10 % = 1.2e-03 -> 2e-3 (conservador)
+Q v1 = diag([3.6e-03 1.0e-08 4.0e-06])  [v1-fisica-sin-puerta]
+
+=== 6. Estado inicial (información disponible, sin verdad) ===
+x0 = [-25.092 -25.    -20.001] ; sigma0 = [0.248 0.577 0.265] °C
+Semiancho 95 % inicial de Tp = 1.13 °C (> 1 °C: la meta se evalúa en operación estable)
