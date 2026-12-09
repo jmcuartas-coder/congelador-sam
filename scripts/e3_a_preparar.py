@@ -114,12 +114,12 @@ s_puerta = np.sqrt(0.5 * 55 / 3600) * (p["Gd"] * 50 * C.DT / p["Ca"])
 log(f"Fracción de intervalos con conmutación del termostato: {pc:.3f} ; ciclo útil {duty:.3f}")
 log(f"Peor caso por paso: 250 W x 10 s / Ca = {salto:.3f} °C")
 log(f"sigma por conmutación = {s_conm:.3f} ; por ±10 % en Ca = {s_param:.3f} -> "
-    f"aire v1 = {np.hypot(s_conm, s_param):.3f} °C/paso (config: {C.SIGMA_W['aire']})")
+    f"aire v1 = {np.hypot(s_conm, s_param):.3f} °C/paso (config v1: {C.SIGMA_W_V1['aire']})")
 log(f"(Informativo) puerta oculta: ~{p['Gd']*50*C.DT/p['Ca']:.2f} °C por paso abierto, "
     f"sigma promedio {s_puerta:.3f}. NO incluida en v1.")
 log(f"Producto: Gap/Cp x |Ta-Tp|<=1 °C x 10 s x 10 % = {p['Gap']/p['Cp']*1*C.DT*0.1:.1e} -> 1e-4 (conservador)")
 log(f"Pared: Gaw/Cw x 4.5 °C x 10 s x 10 % = {p['Gaw']/p['Cw']*4.5*C.DT*0.1:.1e} -> 2e-3 (conservador)")
-log(f"Q v1 = diag({C.Q().diagonal()})  [{C.VERSION_Q}]")
+log(f"Q v1 = diag({C.Q(C.SIGMA_W_V1).diagonal()})")
 
 # ---------------------------------------------------------------- 6. x0, P0
 log("\n=== 6. Estado inicial (información disponible, sin verdad) ===")

@@ -48,8 +48,15 @@ def sigma_sesgo():
 #             + incertidumbre de ±10 % en Ca y en las conductancias
 #   producto: ±10 % en Gap/Cp con |Ta - Tp| <= 1 °C
 #   pared   : ±10 % en Gaw/Cw con Ta - Tw ≈ 4.5 °C
-SIGMA_W = dict(aire=0.06, producto=1e-4, pared=0.002)       # [°C por paso]
-VERSION_Q = "v1-fisica-sin-puerta"
+SIGMA_W_V1 = dict(aire=0.06, producto=1e-4, pared=0.002)    # [°C por paso]
+
+# Versión 2 (CONGELADA tras la Parte B, solo con semillas de desarrollo 101-105):
+#   con v1 el NIS medio fue 4-5 (debe ser ≈ 3 = número de canales) y Tp quedó sesgada
+#   hasta +0.8 °C con puerta oculta: el calor no modelado se le atribuía al producto.
+#   Barrido de sigma_aire con regla fijada antes: mínimo RMSE medio con cobertura >= 0.95.
+#   Físicamente: una apertura oculta mete ~1 °C por paso y una conmutación hasta 0.42 °C.
+SIGMA_W = dict(aire=0.3, producto=1e-4, pared=0.002)
+VERSION_Q = "v2-barrido-desarrollo"
 
 
 def Q(sig=None):

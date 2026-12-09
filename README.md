@@ -102,6 +102,7 @@ procedencia: material del curso SAM 2026-2, prof. G. A. Holguín). No se reeval�
 py examen3/generar_datos.py        # genera examen3/datos/ (4 escenarios x semillas 101-105 y 201-205)
 py -m pytest -v                    # pruebas (incluye tests/test_estimacion_*.py)
 py scripts/e3_a_preparar.py        # Parte A: discretización, observabilidad, R, Q, x0 y P0
+py scripts/e3_b_kalman.py          # Parte B: Kalman paso a paso, faltantes, Q v1 -> barrido -> Q v2
 ```
 
 | Archivo | Contenido |
@@ -109,7 +110,8 @@ py scripts/e3_a_preparar.py        # Parte A: discretización, observabilidad, R
 | `src/congelador/estimacion/datos.py` | Adquisición: lee SOLO las mediciones (lo que ven los filtros) |
 | `src/congelador/estimacion/modelo_discreto.py` | F y B_Delta exactas (matriz aumentada), observabilidad |
 | `src/congelador/estimacion/config.py` | H, R, sesgos, Q, x0 y P0 justificados |
-| `src/congelador/estimacion/evaluacion.py` | Lee la verdad simulada; solo para evaluar |
+| `src/congelador/estimacion/kalman.py` | KF: predicción, actualización (Joseph, solve), canales faltantes, sensibilidad al sesgo |
+| `src/congelador/estimacion/evaluacion.py` | Lee la verdad simulada; operación estable y métricas (solo para evaluar) |
 
 Semillas: 101-105 desarrollo; 201-205 prueba (solo con parámetros congelados).
 Los datos no se versionan (`examen3/datos/` en `.gitignore`): se regeneran con el script.
@@ -122,3 +124,8 @@ Los datos no se versionan (`examen3/datos/` en `.gitignore`): se regeneran con e
 3. **Q versión 1 (física, sin puerta):** conmutación del termostato dentro del intervalo y ±10 % en Ca
    -> sigma_aire = 0.06 °C por paso.
 4. **x0/P0 sin verdad:** aire y pared desde la primera medición; Tp0 ~ U(-26, -24) por la banda del termostato.
+5. **Q versión 2 (corrección):** con v1 el NIS medio fue 4-5 (ideal 3) y Tp quedó sesgada hasta +0.8 °C
+   con puerta oculta: el calor no modelado se atribuía al producto. Barrido de sigma_aire en desarrollo
+   con regla fijada antes (mínimo RMSE medio con cobertura >= 0.95) -> sigma_aire = 0.3 °C por paso. Congelada.
+6. **Intervalo de Tp:** varianza del filtro P_pp + varianza por sesgo fijo, propagada con la sensibilidad
+   (lineal) del filtro a un sesgo constante en cada canal.

@@ -1,0 +1,49 @@
+=== 1. Comprobación de un paso (nominal, semilla 101, k = 1) ===
+x+0  = [-25.0925 -25.     -20.0006]
+x-1  = F x+0 + B u0 = [-25.0126 -25.     -20.0023]
+z1   = [-24.9689 -25.4922 -19.6439]
+e1   = z1 - H x-1 = [ 0.0437 -0.4796  0.3584]
+S1 diag = [0.1715 0.2715 0.1096]  (= varianza predicha de cada canal)
+K1 =
+[[ 0.7493  0.1376  0.0011]
+ [ 0.0084  0.0016 -0.0001]
+ [ 0.002   0.0004  0.635 ]]
+x+1  = [-25.0455 -25.0004 -19.7748]
+sqrt(diag P-1) = [0.3861 0.5771 0.2638] -> sqrt(diag P+1) = [0.1298 0.577  0.1594]
+Chequeos: |K(solve) - K(inv)| = 2.8e-17 ; |Joseph - (I-KH)P-| = 3.5e-18 ; P+ simétrica: True ; min autovalor = 1.69e-02 > 0
+La función del módulo da lo mismo: True
+
+=== 2. Canales faltantes ===
+Sin NTC: se usan 2 canales; S es (2, 2) (se omitió la fila de la NTC)
+Pérdida de la muestra 2160 a la 2219 (h 6.00 a 6.16): solo predicción
+  sigma Ta: 0.127 -> 1.507 °C (crece) -> 0.137 al volver la medición
+  sigma Tp: 0.1890 -> 0.1861 °C (casi no cambia: el producto es lento)
+
+=== 3. Q versión 1 (física, sin puerta) en desarrollo ===
+sigma_w = {'aire': 0.06, 'producto': 0.0001, 'pared': 0.002}
+escenario      | RMSE  sesgo  semiancho cobertura cumple_meta | NIS medio (ideal 3)
+nominal        | 0.237 +0.192  0.715     1.000     0.959     | 4.05
+puerta_oculta  | 0.891 +0.814  0.711     0.436     0.960     | 5.25
+perdida        | 0.889 +0.810  0.704     0.429     0.960     | 5.26
+falla          | 0.866 +0.776  0.707     0.498     0.952     | 5.18
+Diagnóstico: NIS medio > 3 => las innovaciones son más grandes de lo que el filtro espera
+(se cree más seguro de lo que es). Con la puerta oculta, el calor que entra no está en el
+modelo; como Ta y Tw se miden, el único estado libre para explicarlo es Tp, y queda sesgada.
+
+=== 4. Barrido de sigma_aire (regla: mínimo RMSE medio con cobertura >= 0.95) ===
+sigma_aire = 0.06 | RMSE medio 0.721 | cobertura mínima 0.429 | NIS medio 4.93
+sigma_aire = 0.10 | RMSE medio 0.408 | cobertura mínima 0.661 | NIS medio 4.18
+sigma_aire = 0.20 | RMSE medio 0.153 | cobertura mínima 0.950 | NIS medio 3.58
+sigma_aire = 0.30 | RMSE medio 0.133 | cobertura mínima 0.952 | NIS medio 3.34
+sigma_aire = 0.50 | RMSE medio 0.141 | cobertura mínima 0.958 | NIS medio 3.16
+sigma_aire = 1.00 | RMSE medio 0.150 | cobertura mínima 0.951 | NIS medio 3.05
+Elegido: sigma_aire = 0.3 (config congelada: 0.3, v2-barrido-desarrollo)
+
+=== 5. Q versión 2 (congelada) en desarrollo ===
+sigma_w = {'aire': 0.3, 'producto': 0.0001, 'pared': 0.002}
+escenario      | RMSE  sesgo  semiancho cobertura cumple_meta | NIS medio (ideal 3)
+nominal        | 0.127 -0.007  0.513     1.000     0.946     | 3.31
+puerta_oculta  | 0.135 +0.056  0.513     1.000     0.946     | 3.36
+perdida        | 0.140 +0.052  0.511     1.000     0.946     | 3.34
+falla          | 0.128 +0.062  0.519     0.952     0.935     | 3.36
+NIS ≈ 3.3: queda algo > 3 porque RTD y NTC tienen sesgos distintos que el filtro no puede explicar.
