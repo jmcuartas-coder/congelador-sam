@@ -44,3 +44,14 @@ def metricas(est, semiancho, verdad_tp, mascara=None):
     return dict(rmse=float(np.sqrt(np.mean(e ** 2))), sesgo=float(np.mean(e)),
                 semiancho=float(np.mean(h)), cobertura=float(np.mean(np.abs(e) <= h)),
                 cumple_meta=float(np.mean(h <= 1.0)))
+
+
+def metricas_intervalo(est, lo, hi, verdad_tp, mascara=None):
+    """Igual que metricas() pero con intervalo [lo, hi] posiblemente asimétrico."""
+    m = np.ones(len(est), bool) if mascara is None else mascara
+    e = est[m] - verdad_tp[m]
+    ancho = hi[m] - lo[m]
+    return dict(rmse=float(np.sqrt(np.mean(e ** 2))), sesgo=float(np.mean(e)),
+                semiancho=float(np.mean(ancho / 2)),
+                cobertura=float(np.mean((lo[m] <= verdad_tp[m]) & (verdad_tp[m] <= hi[m]))),
+                cumple_meta=float(np.mean(ancho / 2 <= 1.0)))

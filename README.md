@@ -103,6 +103,7 @@ py examen3/generar_datos.py        # genera examen3/datos/ (4 escenarios x semil
 py -m pytest -v                    # pruebas (incluye tests/test_estimacion_*.py)
 py scripts/e3_a_preparar.py        # Parte A: discretización, observabilidad, R, Q, x0 y P0
 py scripts/e3_b_kalman.py          # Parte B: Kalman paso a paso, faltantes, Q v1 -> barrido -> Q v2
+py scripts/e3_c_particulas.py      # Parte C: PF bootstrap N=200/1000 frente al KF; empobrecimiento en Tp
 ```
 
 | Archivo | Contenido |
@@ -111,6 +112,7 @@ py scripts/e3_b_kalman.py          # Parte B: Kalman paso a paso, faltantes, Q v
 | `src/congelador/estimacion/modelo_discreto.py` | F y B_Delta exactas (matriz aumentada), observabilidad |
 | `src/congelador/estimacion/config.py` | H, R, sesgos, Q, x0 y P0 justificados |
 | `src/congelador/estimacion/kalman.py` | KF: predicción, actualización (Joseph, solve), canales faltantes, sensibilidad al sesgo |
+| `src/congelador/estimacion/particulas.py` | PF bootstrap: log-pesos, N_eff, remuestreo sistemático, percentiles antes de remuestrear |
 | `src/congelador/estimacion/evaluacion.py` | Lee la verdad simulada; operación estable y métricas (solo para evaluar) |
 
 Semillas: 101-105 desarrollo; 201-205 prueba (solo con parámetros congelados).
@@ -129,3 +131,8 @@ Los datos no se versionan (`examen3/datos/` en `.gitignore`): se regeneran con e
    con regla fijada antes (mínimo RMSE medio con cobertura >= 0.95) -> sigma_aire = 0.3 °C por paso. Congelada.
 6. **Intervalo de Tp:** varianza del filtro P_pp + varianza por sesgo fijo, propagada con la sensibilidad
    (lineal) del filtro a un sesgo constante en cada canal.
+7. **PF bootstrap con el mismo modelo, Q, R, x0/P0 y señales que el KF.** Verosimilitudes todas nulas
+   (min d² > 100): falla numérica registrada, medición no informativa, pesos conservados.
+   Hallazgo: la nube colapsa en Tp (pesos casi independientes de Tp, remuestreo en ~70 % de los pasos,
+   Q_pp diminuta y N_eff ≈ 1 en aperturas ocultas). El intervalo del PF subestima la incertidumbre de Tp
+   (cobertura 0.5-0.8 en desarrollo). La regularización (reponer covarianza) se probó y no lo evita.
