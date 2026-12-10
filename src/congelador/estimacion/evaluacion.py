@@ -55,3 +55,11 @@ def metricas_intervalo(est, lo, hi, verdad_tp, mascara=None):
                 semiancho=float(np.mean(ancho / 2)),
                 cobertura=float(np.mean((lo[m] <= verdad_tp[m]) & (verdad_tp[m] <= hi[m]))),
                 cumple_meta=float(np.mean(ancho / 2 <= 1.0)))
+
+
+def clasificar_alarma(lo, hi, lim=LIM_PRODUCTO):
+    """0 = dentro (intervalo completo dentro de [-50, -15]); 1 = fuera (completo fuera);
+    2 = indeterminada (el intervalo cruza un límite)."""
+    dentro = (lo >= lim[0]) & (hi <= lim[1])
+    fuera = (hi < lim[0]) | (lo > lim[1])
+    return np.where(dentro, 0, np.where(fuera, 1, 2))

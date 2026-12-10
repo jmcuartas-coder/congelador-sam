@@ -1,0 +1,24 @@
+Configuración congelada: Q v2-barrido-desarrollo {'aire': 0.3, 'producto': 0.0001, 'pared': 0.002} ; R = diag([0.0225 0.1225 0.04  ])
+
+=== Tabla única (semillas de prueba 201-205, operación estable) ===
+escenario      método | RMSE  sesgo  semiancho cobert. ≤1°C | falsa alarma indet. | costo ms fallas
+nominal        KF     | 0.143 +0.127  0.517    1.000  0.94 |    0.0 %     0.0 % | 0.061   0
+nominal        PF200  | 0.250 +0.143  0.197    0.438  1.00 |    0.0 %     0.0 % | 0.127   0
+nominal        PF1000 | 0.317 +0.083  0.224    0.426  0.99 |    0.0 %     0.0 % | 0.284   0
+nominal        RTD    | 0.663 +0.181  0.555    0.524  1.00 |    0.0 %     0.0 % | 0.000   0
+puerta_oculta  KF     | 0.187 +0.169  0.517    1.000  0.94 |    0.0 %     0.0 % | 0.061   0
+puerta_oculta  PF200  | 0.247 +0.138  0.197    0.436  1.00 |    0.0 %     0.0 % | 0.125   5
+puerta_oculta  PF1000 | 0.314 +0.079  0.224    0.435  0.99 |    0.0 %     0.0 % | 0.273   0
+puerta_oculta  RTD    | 0.663 +0.181  0.555    0.524  1.00 |    0.0 %     0.0 % | 0.000   0
+perdida        KF     | 0.190 +0.173  0.515    0.967  0.94 |    0.0 %     0.0 % | 0.074   0
+perdida        PF200  | 0.243 +0.141  0.195    0.433  1.00 |    0.0 %     0.0 % | 0.151   12
+perdida        PF1000 | 0.311 +0.083  0.222    0.426  0.99 |    0.0 %     0.0 % | 0.323   0
+perdida        RTD    | 0.663 +0.181  0.555    0.524  1.00 |    0.0 %     0.0 % | 0.000   0
+falla          KF     | 0.172 +0.151  0.524    1.000  0.93 |    0.0 %     0.0 % | 0.111   0
+falla          PF200  | 0.247 +0.127  0.200    0.476  1.00 |    0.0 %     0.0 % | 0.243   27
+falla          PF1000 | 0.317 +0.071  0.232    0.544  0.99 |    0.0 %     0.0 % | 0.519   0
+falla          RTD    | 1.083 -0.486  0.555    0.382  1.00 |    0.6 %     0.6 % | 0.000   0
+
+Tp verdadera máxima por escenario (prueba): nominal -24.87 °C, puerta_oculta -24.87 °C, perdida -24.87 °C, falla -22.64 °C
+Ninguna trayectoria sale de [-50, -15] °C: no hay excursiones reales; toda alarma 'fuera' es
+falsa y la demora de detección no aplica.

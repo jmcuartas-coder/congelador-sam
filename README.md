@@ -104,6 +104,7 @@ py -m pytest -v                    # pruebas (incluye tests/test_estimacion_*.py
 py scripts/e3_a_preparar.py        # Parte A: discretización, observabilidad, R, Q, x0 y P0
 py scripts/e3_b_kalman.py          # Parte B: Kalman paso a paso, faltantes, Q v1 -> barrido -> Q v2
 py scripts/e3_c_particulas.py      # Parte C: PF bootstrap N=200/1000 frente al KF; empobrecimiento en Tp
+py scripts/e3_d_experimentos.py    # Parte D: evaluación final con semillas de prueba 201-205 (tabla única y alarmas)
 ```
 
 | Archivo | Contenido |
@@ -136,3 +137,6 @@ Los datos no se versionan (`examen3/datos/` en `.gitignore`): se regeneran con e
    Hallazgo: la nube colapsa en Tp (pesos casi independientes de Tp, remuestreo en ~70 % de los pasos,
    Q_pp diminuta y N_eff ≈ 1 en aperturas ocultas). El intervalo del PF subestima la incertidumbre de Tp
    (cobertura 0.5-0.8 en desarrollo). La regularización (reponer covarianza) se probó y no lo evita.
+8. **Evaluación final (Parte D)** con semillas de prueba 201-205 y todo congelado: KF RMSE 0.14-0.19 °C,
+   cobertura 0.97-1.00, semiancho 0.52 °C, sin falsas alarmas. PF RMSE 0.24-0.32 °C, cobertura 0.43-0.54.
+   RTD ingenua: RMSE 0.66 °C (1.08 en la falla) y falsas alarmas en la falla. No hubo excursiones reales.
